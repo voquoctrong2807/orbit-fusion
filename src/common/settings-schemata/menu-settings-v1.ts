@@ -9,7 +9,7 @@
 // SPDX-License-Identifier: MIT
 
 import * as z from 'zod';
-import { version } from './../../../package.json';
+import { configVersion as version } from './../../../package.json';
 
 /**
  * This type is used to describe the conditions under which a menu should be shown. When a

@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { MenuV2 } from '../../src/common/settings-schemata';
-import { version } from '../../package.json';
+import { configVersion as version } from '../../package.json';
 import { expect, test } from './fixtures';
 import { simpleSeed } from './simple-menus';
 

@@ -31,7 +31,7 @@ import {
 import { MenuSettings } from '../../common/settings-schemata';
 import { getConfigDirectory, Settings } from '.';
 
-import { version } from './../../../package.json';
+import { configVersion as version } from './../../../package.json';
 
 /**
  * Returns a Settings instance for the menu settings. This instance can be used to access

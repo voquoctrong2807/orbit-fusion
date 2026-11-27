@@ -12,7 +12,7 @@ import path from 'path';
 import { WebSocketServer } from 'ws';
 
 import type { GeneralSettings, MenuV2 } from '../../src/common/settings-schemata';
-import { version } from '../../package.json';
+import { configVersion, version } from '../../package.json';
 
 /** Returns the path to the packaged Kando executable for the current platform. */
 function getExecutablePath(): string {
@@ -20,18 +20,19 @@ function getExecutablePath(): string {
     return process.env.KANDO_EXECUTABLE;
   }
 
+  const product = process.platform === 'win32' ? 'Orbit Fusion' : 'Kando';
   const out = path.join(
     __dirname,
     '..',
     '..',
     'out',
-    `Kando-${process.platform}-${process.arch}`
+    `${product}-${process.platform}-${process.arch}`
   );
   switch (process.platform) {
     case 'darwin':
       return path.join(out, 'Kando.app', 'Contents', 'MacOS', 'Kando');
     case 'win32':
-      return path.join(out, 'kando.exe');
+      return path.join(out, 'OrbitFusion.exe');
     default:
       return path.join(out, 'kando');
   }
@@ -316,7 +317,7 @@ export const test = base.extend<{ kando: KandoApp }, { seed: SeedData | undefine
       const command = `"${process.execPath}" "${commandScriptPath}"`;
       // Replace placeholders in seeded actions with local endpoints and a harmless test command.
       const seededMenus = JSON.stringify(
-        { version, menus: isolatedMenus(seed.menus) },
+        { version: configVersion, menus: isolatedMenus(seed.menus) },
         null,
         2
       )
@@ -329,7 +330,11 @@ export const test = base.extend<{ kando: KandoApp }, { seed: SeedData | undefine
     // Never warp the user's physical pointer while tests are running.
     fs.writeFileSync(
       path.join(configDirectory, 'config.json'),
-      JSON.stringify({ version, warpMouse: false, ...seed?.config }, null, 2)
+      JSON.stringify(
+        { version: configVersion, warpMouse: false, ...seed?.config },
+        null,
+        2
+      )
     );
 
     let current = await startApp();
@@ -567,7 +572,7 @@ export const test = base.extend<{ kando: KandoApp }, { seed: SeedData | undefine
                 : input instanceof URL
                   ? input.toString()
                   : input.url;
-            if (url === 'https://api.github.com/repos/kando-menu/kando/releases') {
+            if (url === 'https://api.github.com/repos/voquoctrong2807/orbit-fusion/releases') {
               state.kandoE2EUpdateCheckRequests?.push(url);
               return new Response(
                 JSON.stringify([{ prerelease: false, tag_name: `v${appVersion}` }]),
@@ -581,7 +586,7 @@ export const test = base.extend<{ kando: KandoApp }, { seed: SeedData | undefine
       requestUpdateCheckEndpoint: async () =>
         current.app.evaluate(async () => {
           const response = await fetch(
-            'https://api.github.com/repos/kando-menu/kando/releases'
+            'https://api.github.com/repos/voquoctrong2807/orbit-fusion/releases'
           );
           return response.status;
         }),

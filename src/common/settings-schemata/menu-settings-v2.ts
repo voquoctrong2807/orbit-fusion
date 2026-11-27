@@ -9,7 +9,7 @@
 // SPDX-License-Identifier: MIT
 
 import * as z from 'zod';
-import { version } from './../../../package.json';
+import { configVersion as version } from './../../../package.json';
 
 // ------------------------------------------------------------------------------------ //
 // #region                        Workflow Actions

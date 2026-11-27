@@ -57,7 +57,7 @@ export class UpdateChecker extends EventEmitter {
           this.updateAvailable = true;
           this.emit('update-available');
         } else {
-          console.log('You are running the latest version of Kando.');
+          console.log('You are running the latest version of Orbit Fusion.');
         }
       })
       .catch(() => {
@@ -67,14 +67,14 @@ export class UpdateChecker extends EventEmitter {
 
   /**
    * This will query the latest non-prerelease version of Kando from GitHub via the GitHub
-   * API (https://api.github.com/repos/kando-menu/kando/releases). If a newer version is
+   * API (https://api.github.com/repos/voquoctrong2807/orbit-fusion/releases). If a newer version is
    * available, this method will return true. If the user is already using the latest
    * version, this method will return false. If the method fails to query the GitHub API,
    * an exception is thrown.
    */
   private async isUpdateAvailable() {
     const response = await fetch(
-      'https://api.github.com/repos/kando-menu/kando/releases',
+      'https://api.github.com/repos/voquoctrong2807/orbit-fusion/releases',
       {
         headers: {
           // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -82,7 +82,7 @@ export class UpdateChecker extends EventEmitter {
           // eslint-disable-next-line @typescript-eslint/naming-convention
           'X-GitHub-Api-Version': '2022-11-28',
           // eslint-disable-next-line @typescript-eslint/naming-convention
-          'User-Agent': 'Kando-Updater', // GitHub recommends setting a UA
+          'User-Agent': 'OrbitFusion-Updater', // GitHub recommends setting a UA
         },
       }
     );
@@ -141,6 +141,10 @@ export class UpdateChecker extends EventEmitter {
           return false;
         }
       }
+    }
+
+    if (Array.isArray(data)) {
+      return false; // The fork may not have published a stable release yet.
     }
 
     throw new Error('Failed to parse latest version information from GitHub.');

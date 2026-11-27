@@ -10,6 +10,8 @@
 
 import { app } from 'electron';
 import { program } from 'commander';
+import fs from 'fs';
+import path from 'path';
 
 import { ActionTypeRegistry, CommandlineOptions } from '../common';
 
@@ -26,10 +28,19 @@ if (require('electron-squirrel-startup')) {
   process.exit(0);
 }
 
+// Preserve the existing V0.2 Windows configuration and single-instance lock.
+if (process.platform === 'win32') {
+  const legacyUserData = path.join(app.getPath('appData'), 'Kando');
+  fs.mkdirSync(legacyUserData, { recursive: true });
+  app.setPath('userData', legacyUserData);
+  app.setAppUserModelId('com.squirrel.OrbitFusion.OrbitFusion');
+}
+app.setName('Orbit Fusion');
+
 // Parse command line arguments.
 const options = program
-  .name('kando')
-  .description('The cross-platform pie menu.')
+  .name(process.platform === 'win32' ? 'OrbitFusion' : 'kando')
+  .description('Orbit Fusion, the pie menu based on Kando.')
   .version(app.getVersion())
   .option('-m, --menu <menu name>', 'show the menu with the given name')
   .option(
@@ -63,7 +74,7 @@ if (!gotTheLock) {
     !options.closeMenu
   ) {
     console.log(
-      'Kando is already running. Use --help for a list of commands to communicate with the running instance!'
+      'Orbit Fusion is already running. Use --help for a list of commands to communicate with the running instance!'
     );
   }
   app.quit();
@@ -72,8 +83,6 @@ if (!gotTheLock) {
 
 // Start the app. We import the KandoApp class and other modules here to make the code
 // above as fast as possible.
-import fs from 'fs';
-import path from 'path';
 import i18next from 'i18next';
 import i18Backend from 'i18next-fs-backend/cjs';
 import { installExtension, REACT_DEVELOPER_TOOLS } from 'electron-devtools-installer';
@@ -100,7 +109,7 @@ Notification.init();
  * @param message The message shown in the notification body.
  */
 function quitWithError(message: string) {
-  Notification.show({ title: 'Kando failed to start', type: 'error', message });
+  Notification.show({ title: 'Orbit Fusion failed to start', type: 'error', message });
   app.quit();
   process.exitCode = 1;
 }
@@ -278,7 +287,7 @@ try {
       app.on('window-all-closed', () => {});
 
       // Show a message that the app is ready.
-      console.log(`Kando ${app.getVersion()} is ready.`);
+      console.log(`Orbit Fusion ${app.getVersion()} is ready.`);
 
       // Finally, handle the command line arguments (if any). If the app was started via a
       // deep link, the last argument is a deep link. In this case, we parse it and use

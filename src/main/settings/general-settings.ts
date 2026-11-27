@@ -25,7 +25,7 @@ import { GENERAL_SETTINGS_SCHEMA, GeneralSettings } from '../../common/settings-
 
 import { getConfigDirectory, Settings } from '.';
 
-import { version } from './../../../package.json';
+import { configVersion as version } from './../../../package.json';
 
 /**
  * Returns a Settings instance for the general settings. This instance can be used to

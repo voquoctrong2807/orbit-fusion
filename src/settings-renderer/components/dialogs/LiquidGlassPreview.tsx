@@ -22,7 +22,9 @@ export default function LiquidGlassPreview(props: Props) {
     Object.entries(props.colors).map(([key, value]) => [`--orbit-${key}`, value])
   );
   variables['--orbit-preview-scale'] = String(Math.max(0.65, Math.min(1.15, props.zoom)));
-  variables['--orbit-preview-duration'] = props.animations ? `${props.duration}ms` : '0ms';
+  variables['--orbit-preview-duration'] = props.animations
+    ? `${props.duration}ms`
+    : '0ms';
 
   const opacity = (name: string) => Math.round(chroma(props.colors[name]).alpha() * 100);
   const changeOpacity = (name: string, value: number) => {

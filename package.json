@@ -1,8 +1,10 @@
 {
-  "name": "kando",
+  "name": "orbit-fusion",
+  "productName": "Orbit Fusion",
   "desktopName": "menu.kando.Kando",
-  "version": "3.0.1",
-  "description": "The Cross-Platform Pie Menu.",
+  "version": "0.3.0",
+  "configVersion": "3.0.1",
+  "description": "Orbit Fusion pie menu, based on Kando.",
   "copyright": "Copyright © 2026 Simon Schneegans",
   "main": ".webpack/main/index.cjs",
   "scripts": {

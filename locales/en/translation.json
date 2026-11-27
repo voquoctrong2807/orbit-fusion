@@ -84,9 +84,9 @@
         },
         "add-tags-placeholder": "Add tags…",
         "about-dialog": {
-            "title": "About Kando",
+            "title": "About Orbit Fusion",
             "message": "I am creating Kando out of sheer passion. If you enjoy using it as much as I love creating it, you can [buy me a coffee]({{link}})!\n\n💖 Simon",
-            "kando-version": "Kando Version",
+            "kando-version": "Orbit Fusion Version",
             "kando-backend": "Kando Backend",
             "electron-version": "Electron Version",
             "chrome-version": "Chrome Version",
@@ -260,7 +260,7 @@
             "chapter3": "Turbo Mode",
             "chapter4": "Next Steps",
             "chapter5": "Getting Help",
-            "title": "Welcome to Kando!",
+            "title": "Welcome to Orbit Fusion!",
             "show-again": "Show this dialog again"
         },
         "all-menus": "All Menus",
@@ -512,7 +512,7 @@
         "completed-title": "Achievement unlocked!"
     },
     "main": {
-        "new-version-notification-header": "A new version of Kando is available!",
+        "new-version-notification-header": "A new version of Orbit Fusion is available!",
         "new-version-notification-body": "Get it from {{link}}.",
         "show-settings": "Show settings",
         "un-inhibit-shortcuts": "Re-enable shortcuts",

@@ -77,23 +77,39 @@ jobs:
         env:
           ELECTRON_CACHE: ${{ runner.temp }}\electron-cache
 
-      - name: Verify installer and portable ZIP exist
+      - name: Stage and verify separate Windows packages
         shell: pwsh
         run: |
-          $installers = @(Get-ChildItem out/make/squirrel.windows -Recurse -File -Filter '*.exe' -ErrorAction SilentlyContinue)
-          $portable = @(Get-ChildItem out/make/zip/win32 -Recurse -File -Filter '*.zip' -ErrorAction SilentlyContinue)
-          if ($installers.Count -eq 0 -or $portable.Count -eq 0) {
-            throw 'Expected both a Windows installer and portable ZIP.'
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $installers = @(Get-ChildItem out/make/squirrel.windows/x64 -Recurse -File -Filter '*.exe')
+          $portable = @(Get-ChildItem out/make/zip/win32/x64 -Recurse -File -Filter '*.zip')
+          if ($installers.Count -ne 1 -or $portable.Count -ne 1) {
+            throw 'Expected exactly one installer and one portable ZIP.'
           }
-          $installers + $portable | Select-Object FullName, Length
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($portable[0].FullName)
+          try {
+            if (-not ($archive.Entries | Where-Object { $_.Name -eq 'OrbitFusion.exe' })) {
+              throw 'Portable archive does not contain OrbitFusion.exe.'
+            }
+          } finally { $archive.Dispose() }
+          New-Item -ItemType Directory -Force -Path delivery | Out-Null
+          Copy-Item $installers[0].FullName "delivery/OrbitFusion-v$version-Setup-x64.exe"
+          Copy-Item $portable[0].FullName "delivery/OrbitFusion-v$version-Portable-x64.zip"
+          Get-ChildItem delivery -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize
 
-      - name: Upload Windows packages
+      - name: Upload Windows installer
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: orbit-fusion-windows-x64-${{ github.run_number }}
-          path: |
-            out/make/squirrel.windows/**/*.exe
-            out/make/zip/win32/**/*.zip
+          name: OrbitFusion-Windows-x64-Installer
+          path: delivery/*-Setup-x64.exe
+          if-no-files-found: error
+
+      - name: Upload Windows portable
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: OrbitFusion-Windows-x64-Portable
+          path: delivery/*-Portable-x64.zip
           if-no-files-found: error
 
       - name: Upload diagnostic logs

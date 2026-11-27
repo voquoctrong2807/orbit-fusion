@@ -16,6 +16,10 @@ import { preloadConfig } from './packaging/webpack/webpack.preload.config';
 // This is used to create the Windows installer. See the link below for the available options.
 // https://js.electronforge.io/interfaces/_electron_forge_maker_squirrel.InternalOptions.SquirrelWindowsOptions.html
 const makerSquirrel = new MakerSquirrel({
+  name: 'OrbitFusion',
+  title: 'Orbit Fusion',
+  exe: 'OrbitFusion.exe',
+  setupExe: 'OrbitFusionSetup.exe',
   loadingGif: 'assets/installer/loading.gif',
   setupIcon: 'assets/icons/icon.ico',
   iconUrl:
@@ -89,7 +93,7 @@ const config: ForgeConfig = {
   packagerConfig: {
     // https://electron.github.io/packager/main/interfaces/Options.html
     icon: 'assets/icons/icon',
-    name: 'Kando',
+    name: process.platform === 'win32' ? 'Orbit Fusion' : 'Kando',
 
     // This makes sure that the app is not shown in the dock on macOS.
     extendInfo: {
@@ -181,7 +185,8 @@ if (process.env.KANDO_OSX_NOTARIZE === 'true') {
 // On Windows and Linux, we need to set the executable name to "kando".
 if (process.platform !== 'darwin') {
   if (config.packagerConfig) {
-    config.packagerConfig.executableName = 'kando';
+    config.packagerConfig.executableName =
+      process.platform === 'win32' ? 'OrbitFusion' : 'kando';
   }
 }
 

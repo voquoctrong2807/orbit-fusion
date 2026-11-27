@@ -11,7 +11,7 @@ test('the update-check endpoint is stubbed for offline tests', async ({ kando })
 
   expect(await kando.requestUpdateCheckEndpoint()).toBe(200);
   expect(await kando.readUpdateCheckRequests()).toEqual([
-    'https://api.github.com/repos/kando-menu/kando/releases',
+    'https://api.github.com/repos/voquoctrong2807/orbit-fusion/releases',
   ]);
   expect(kando.errors).toEqual([]);
 });

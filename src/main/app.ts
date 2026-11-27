@@ -283,11 +283,11 @@ export class KandoApp {
       Notification.show({
         title: i18next.t('main.new-version-notification-header'),
         message: i18next.t('main.new-version-notification-body', {
-          link: 'https://github.com/kando-menu/kando/releases',
+          link: 'https://github.com/voquoctrong2807/orbit-fusion/releases',
           interpolation: { escapeValue: false },
         }),
         onClick: () => {
-          shell.openExternal('https://github.com/kando-menu/kando/releases');
+          shell.openExternal('https://github.com/voquoctrong2807/orbit-fusion/releases');
         },
       });
     });
@@ -1407,7 +1407,7 @@ export class KandoApp {
         this.tray = new Tray(iconPath);
       }
 
-      this.tray.setToolTip('Kando');
+      this.tray.setToolTip('Orbit Fusion');
     }
 
     const template: Array<Electron.MenuItemConstructorOptions> = [];

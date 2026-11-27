@@ -38,10 +38,12 @@ export default function AboutDialog() {
       icon={<TbInfoSquareRoundedFilled />}
       isVisible={aboutDialogVisible}
       maxWidth={650}
-      title={i18next.t('settings.about-dialog.title')}
+      title="About Orbit Fusion"
       onClose={() => setAboutDialogVisible(false)}>
       <div className={classes.container}>
+        <h1>Orbit Fusion</h1>
         <img src={logo} width={150} />
+        <p>Based on Kando by Simon Schneegans (MIT).</p>
         <Note
           isCentered
           useMarkdown
@@ -83,19 +85,19 @@ export default function AboutDialog() {
               isBlock
               icon={<TbExternalLink />}
               label={i18next.t('settings.about-dialog.check-latest-release')}
-              tooltip="https://github.com/kando-menu/kando/releases"
+              tooltip="https://github.com/voquoctrong2807/orbit-fusion/releases"
               onClick={() =>
-                window.open('https://github.com/kando-menu/kando/releases', '_blank')
+                window.open('https://github.com/voquoctrong2807/orbit-fusion/releases', '_blank')
               }
             />
             <Button
               isBlock
               icon={<TbExternalLink />}
               label={i18next.t('settings.about-dialog.read-release-notes')}
-              tooltip="https://github.com/kando-menu/kando/blob/main/docs/changelog.md"
+              tooltip="https://github.com/voquoctrong2807/orbit-fusion/blob/feature/liquid-glass/LIQUID_GLASS_V03.md"
               onClick={() =>
                 window.open(
-                  'https://github.com/kando-menu/kando/blob/main/docs/changelog.md',
+                  'https://github.com/voquoctrong2807/orbit-fusion/blob/feature/liquid-glass/LIQUID_GLASS_V03.md',
                   '_blank'
                 )
               }

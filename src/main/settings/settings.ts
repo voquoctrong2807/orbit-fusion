@@ -17,7 +17,7 @@ import lodash from 'lodash';
 import os from 'os';
 import { Notification } from './../utils/notification';
 
-import { version } from './../../../package.json';
+import { configVersion as version } from './../../../package.json';
 
 /**
  * This type is used to define all possible events which can be emitted by the
