@@ -38,6 +38,7 @@ import {
   Swirl,
 } from '../common';
 import SavePresetDialog from './SavePresetDialog';
+import LiquidGlassPreview from './LiquidGlassPreview';
 
 import * as classes from './MenuThemesDialog.module.scss';
 const cx = classNames.bind(classes);
@@ -72,6 +73,9 @@ export default function MenuThemesDialog() {
   const [colors, setColors] = useGeneralSetting('menuThemeColors');
   const [darkColors, setDarkColors] = useGeneralSetting('darkMenuThemeColors');
   const [useDarkMode] = useGeneralSetting('enableDarkModeForMenuThemes');
+  const [zoomFactor] = useGeneralSetting('zoomFactor');
+  const [enableMenuAnimations] = useGeneralSetting('enableMenuAnimations');
+  const [fadeInDuration] = useGeneralSetting('fadeInDuration');
 
   // This is called when the user clicks on a theme. If different settings are used for
   // dark and light mode, we have to set the correct setting.
@@ -282,6 +286,27 @@ export default function MenuThemesDialog() {
           />
         </div>
 
+        {currentTheme.id === 'orbit-liquid-glass' && (
+          <LiquidGlassPreview
+            animations={enableMenuAnimations}
+            colors={currentColors}
+            duration={fadeInDuration}
+            zoom={zoomFactor}
+            onColorChange={(name, value) => {
+              const overrides = lodash.cloneDeep(currentColorOverrides);
+              overrides[currentTheme.id] = {
+                ...overrides[currentTheme.id],
+                [name]: value,
+              };
+              if (darkMode && useDarkMode) {
+                setDarkColors(overrides);
+              } else {
+                setColors(overrides);
+              }
+            }}
+          />
+        )}
+
         {/* Color buttons for manual editing */}
         <div
           style={{
@@ -449,7 +474,11 @@ export default function MenuThemesDialog() {
           <div className={classes.themesGrid}>
             {themes.map((theme) => {
               let previewPath =
-                'file://' + theme.directory + '/' + theme.id + '/preview.jpg';
+                'file://' +
+                theme.directory +
+                '/' +
+                theme.id +
+                (theme.id === 'orbit-liquid-glass' ? '/preview.svg' : '/preview.jpg');
 
               // On Windows, we have to replace backslashes with slashes to make the path work.
               if (cIsWindows) {

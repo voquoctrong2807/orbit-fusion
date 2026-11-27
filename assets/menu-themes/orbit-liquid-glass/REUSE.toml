@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: OpenAI
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+[[annotations]]
+path = ["presets/*.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "OpenAI"
+SPDX-License-Identifier = "MIT"

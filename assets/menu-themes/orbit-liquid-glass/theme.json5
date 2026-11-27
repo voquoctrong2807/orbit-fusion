@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: OpenAI
+// SPDX-License-Identifier: MIT
+
+{
+  name: 'Orbit Liquid Glass',
+  author: 'Orbit Fusion contributors',
+  license: 'MIT',
+  themeVersion: '1.0',
+  engineVersion: 1,
+  maxMenuRadius: 195,
+  centerTextWrapWidth: 88,
+  drawChildrenBelow: true,
+  drawCenterText: true,
+  drawSelectionWedges: true,
+  drawWedgeSeparators: false,
+  colors: {
+    "background-color": "rgba(23, 39, 63, 0.52)",
+    "text-color": "rgba(245, 250, 255, 1)",
+    "border-color": "rgba(224, 240, 255, 0.55)",
+    "hover-color": "rgba(51, 94, 148, 0.76)",
+    "wedge-highlight-color": "rgba(153, 201, 255, 0.09)",
+    "wedge-color": "rgba(0, 0, 0, 0)",
+    "glass-reflection-color": "rgba(255, 255, 255, 0.35)",
+    "glass-shadow-color": "rgba(8, 15, 30, 0.55)"
+  },
+  layers: [
+    { class: 'quick-key', content: 'quick-select-key' },
+    { class: 'icon-layer', content: 'icon' },
+  ],
+}

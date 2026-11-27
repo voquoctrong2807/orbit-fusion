@@ -1,0 +1,12 @@
+{
+  "colors": {
+    "background-color": "rgba(238, 246, 255, 0.78)",
+    "text-color": "rgba(21, 40, 66, 1)",
+    "border-color": "rgba(255, 255, 255, 0.9)",
+    "hover-color": "rgba(179, 217, 250, 0.9)",
+    "wedge-highlight-color": "rgba(153, 201, 255, 0.09)",
+    "wedge-color": "rgba(0, 0, 0, 0)",
+    "glass-reflection-color": "rgba(255, 255, 255, 0.6)",
+    "glass-shadow-color": "rgba(38, 58, 90, 0.33)"
+  }
+}
