@@ -18,24 +18,29 @@ const icons = ['public', 'folder', 'mail', 'settings', 'description', 'monitorin
 
 /** A non-executing appearance preview using the selected theme's saved color values. */
 export default function LiquidGlassPreview(props: Props) {
-  const variables = {
-    ...Object.fromEntries(Object.entries(props.colors).map(([key, value]) => [
-      `--orbit-${key}`,
-      value,
-    ])),
-    '--orbit-preview-scale': Math.max(0.65, Math.min(1.15, props.zoom)),
-    '--orbit-preview-duration': props.animations ? `${props.duration}ms` : '0ms',
-  } as React.CSSProperties;
+  const variables = Object.fromEntries(
+    Object.entries(props.colors).map(([key, value]) => [`--orbit-${key}`, value])
+  );
+  variables['--orbit-preview-scale'] = String(Math.max(0.65, Math.min(1.15, props.zoom)));
+  variables['--orbit-preview-duration'] = props.animations ? `${props.duration}ms` : '0ms';
 
   const opacity = (name: string) => Math.round(chroma(props.colors[name]).alpha() * 100);
   const changeOpacity = (name: string, value: number) => {
-    props.onColorChange(name, chroma(props.colors[name]).alpha(value / 100).css());
+    props.onColorChange(
+      name,
+      chroma(props.colors[name])
+        .alpha(value / 100)
+        .css()
+    );
   };
 
   return (
     <section aria-label="Liquid Glass appearance" className={classes.panel}>
       <h1>Liquid Glass live preview</h1>
-      <div className={classes.stage} data-testid="orbit-glass-preview" style={variables}>
+      <div
+        className={classes.stage}
+        data-testid="orbit-glass-preview"
+        style={variables as React.CSSProperties}>
         <div className={classes.sample}>
           <div className={classes.center}>
             <span className="material-symbols-rounded">blur_circular</span>
@@ -63,7 +68,9 @@ export default function LiquidGlassPreview(props: Props) {
           min={10}
           type="range"
           value={opacity('background-color')}
-          onChange={(event) => changeOpacity('background-color', Number(event.target.value))}
+          onChange={(event) =>
+            changeOpacity('background-color', Number(event.target.value))
+          }
         />
       </label>
       <label className={classes.control}>

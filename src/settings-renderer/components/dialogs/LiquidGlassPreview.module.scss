@@ -38,7 +38,11 @@
   background-color: var(--orbit-background-color);
   background-image:
     linear-gradient(145deg, var(--orbit-glass-reflection-color), transparent 48%),
-    linear-gradient(325deg, color-mix(in srgb, var(--orbit-glass-reflection-color) 35%, transparent), transparent 44%);
+    linear-gradient(
+      325deg,
+      color-mix(in srgb, var(--orbit-glass-reflection-color) 35%, transparent),
+      transparent 44%
+    );
   box-shadow:
     inset 0 1px 0 var(--orbit-glass-reflection-color),
     0 5px 15px var(--orbit-glass-shadow-color);
