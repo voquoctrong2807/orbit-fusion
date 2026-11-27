@@ -4,14 +4,14 @@
 
 **Current branch:** `develop`
 
-**Current commit:** `f175fd4e` (`feat: add Orbit Fusion Edge profile action`)
+**Source baseline for this CI repair:** `c21b2f87405a4d80945934db3b0ac7b802ddb691`
 
 **Kando baseline:** `3.0.1`, commit `6df468a66695ac504afebfff2c581a42296511b4`
 
 **Baseline tag:** `orbit-fusion-kando-v3.0.1-61-baseline`
 
 **Latest successful build:** none; no baseline package has been produced.
-**Last build attempt:** 2026-11-27 — failed before packaging; details below.
+**Last observed CI:** 2026-11-27 — first Windows run failed at toolchain diagnostics; Linux unit tests and REUSE failed. Repair committed; subsequent CI is not yet verified.
 
 ## Completed
 
@@ -32,7 +32,7 @@
 - Establishing a reproducible Kando Windows build environment.
 - Windows runtime acceptance for the Edge action.
 - Translating the new action strings in additional locales.
-- GitHub destination: `origin` is configured as `https://github.com/voquoctrong2807/orbit-fusion.git`; the owner independently verified repository existence and permissions. Commit `f175fd4e` is local only; push of `develop`, `upstream-baseline`, and the baseline tag failed because this environment cannot resolve `github.com`.
+- The reviewed patch was synchronized to the user-owned fork on `develop` as `c21b2f8`; the upstream baseline and main remain unchanged. The local DNS problem was not repaired.
 
 ## Pending
 
@@ -40,7 +40,7 @@
 - Liquid Glass proof of concept and appearance controls.
 - Project A source audit and feature matrix completed from the supplied archive; the archive remains unchanged in its original location and source was extracted to `../orbit-fusion-reference/project-a`.
 - Provisional Kando-first architecture decision recorded; Windows validation is still required before it is final.
-- Windows CI workflow committed on `develop`; it has not run because no push/Actions execution is possible from this environment.
+- Windows CI is active on GitHub. A repair aligns the runner with upstream, checks MSVC via vswhere, and requires both installer and ZIP before reporting packaging success.
 - Windows integration, performance, packaging and release verification.
 
 ## Build blockers
@@ -57,16 +57,16 @@
 ## Known issues / unverified
 
 - The upstream checkout had direct `fs-extra` imports without direct dependency declarations. `develop` now declares `fs-extra` and `@types/fs-extra`; this is isolated as a baseline build repair.
-- Electron binary download remains unavailable, so the complete upstream unit suite has not run.
+- GitHub Linux CI ran the full suite; two Edge-specific tests failed because they exercised Windows-only entry points. The repair extracts platform-independent profile helpers while retaining Windows guards; rerun results pending.
 - Windows tray, shortcuts, multiple displays, DPI scaling, transparency, startup and native calls have not been run.
 - Idle/active CPU, memory, menu activation latency and frame pacing have not been measured.
 - The Edge action's UI/process launch has not been exercised in the application; only helper behavior is verified.
 - Project A's source is inspected, but no build, test, or UI/Edge runtime claim is made for it.
-- The Windows workflow is a local change only and remains unexecuted.
+- GitHub Windows run 45972651677 failed before dependency installation because where.exe cl returned 1. Checks run 45972651727 passed TypeScript, ESLint, Prettier and E2E but failed two Edge tests and REUSE. SPDX annotations were added for the ten new documents. Both workflows must be rerun.
 
 ## Next priorities
 
-1. Restore GitHub connectivity, then push the reviewed `develop` commit, `upstream-baseline`, and baseline tag only to this user-owned fork.
+1. Inspect the new GitHub CI runs and fix any remaining failures on `develop` without modifying main or upstream.
 2. Run `.github/workflows/windows-build.yml` on the target repository, or use a Windows environment with the repository's Node 22 pin and C++ toolchain.
 3. Build and launch the unmodified baseline and current branch; inspect artifacts and native addon loading.
 4. Validate Edge profile launch with Edge closed, already running and multiple profiles/windows; distinguish process creation from profile/site verification.

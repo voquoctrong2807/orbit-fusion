@@ -116,9 +116,19 @@ export function discoverEdgeProfiles(
     throw new Error('Select a valid Microsoft Edge msedge.exe executable.');
   }
 
+  return {
+    executablePath,
+    userDataDirectory,
+    profiles: readEdgeProfiles(userDataDirectory),
+  };
+}
+
+export function readEdgeProfiles(
+  userDataDirectory: string
+): EdgeProfileDiscovery['profiles'] {
   const localStatePath = path.join(userDataDirectory, 'Local State');
   if (!fs.existsSync(localStatePath)) {
-    return { executablePath, userDataDirectory, profiles: [] };
+    return [];
   }
 
   const profileInfoCache = readProfileInfoCache(userDataDirectory);
@@ -144,7 +154,7 @@ export function discoverEdgeProfiles(
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  return { executablePath, userDataDirectory, profiles };
+  return profiles;
 }
 
 export function isValidProfileDirectory(directory: string): boolean {
@@ -179,9 +189,9 @@ export function buildEdgeArguments(action: EdgeProfileAction): string[] {
     throw new Error('Add at least one website URL.');
   }
 
-  const args = ['--profile-directory', action.profileDirectory];
+  const args = [`--profile-directory=${action.profileDirectory}`];
   if (action.userDataDirectory.trim()) {
-    args.push('--user-data-dir', path.resolve(action.userDataDirectory));
+    args.push(`--user-data-dir=${path.resolve(action.userDataDirectory)}`);
   }
   if (action.newWindow) {
     args.push('--new-window');
@@ -198,6 +208,29 @@ export function previewEdgeCommand(executablePath: string, args: string[]): stri
     .join(' ');
 }
 
+export function validateEdgeProfile(
+  userDataDirectory: string,
+  profileDirectory: string
+): void {
+  if (!isValidProfileDirectory(profileDirectory)) {
+    throw new Error('Choose an available Microsoft Edge profile.');
+  }
+  if (!fs.existsSync(path.join(userDataDirectory, profileDirectory))) {
+    throw new Error(
+      `The selected Edge profile "${profileDirectory}" is missing. Choose another profile in Settings.`
+    );
+  }
+  if (!fs.existsSync(path.join(userDataDirectory, 'Local State'))) {
+    throw new Error('Microsoft Edge profile metadata could not be found.');
+  }
+  const profileInfoCache = readProfileInfoCache(userDataDirectory);
+  if (!Object.prototype.hasOwnProperty.call(profileInfoCache, profileDirectory)) {
+    throw new Error(
+      `The selected Edge profile "${profileDirectory}" is missing. Choose another profile in Settings.`
+    );
+  }
+}
+
 export async function launchEdgeProfile(action: EdgeProfileAction): Promise<void> {
   if (process.platform !== 'win32') {
     throw new Error('Microsoft Edge profile actions require Windows.');
@@ -206,23 +239,7 @@ export async function launchEdgeProfile(action: EdgeProfileAction): Promise<void
   const userDataDirectory = action.userDataDirectory.trim()
     ? path.resolve(action.userDataDirectory)
     : defaultUserDataDirectory();
-  if (!isValidProfileDirectory(action.profileDirectory)) {
-    throw new Error('Choose an available Microsoft Edge profile.');
-  }
-  if (!fs.existsSync(path.join(userDataDirectory, action.profileDirectory))) {
-    throw new Error(
-      `The selected Edge profile "${action.profileDirectory}" is missing. Choose another profile in Settings.`
-    );
-  }
-  if (!fs.existsSync(path.join(userDataDirectory, 'Local State'))) {
-    throw new Error('Microsoft Edge profile metadata could not be found.');
-  }
-  const profileInfoCache = readProfileInfoCache(userDataDirectory);
-  if (!Object.prototype.hasOwnProperty.call(profileInfoCache, action.profileDirectory)) {
-    throw new Error(
-      `The selected Edge profile "${action.profileDirectory}" is missing. Choose another profile in Settings.`
-    );
-  }
+  validateEdgeProfile(userDataDirectory, action.profileDirectory);
 
   const discoveredExecutable = action.executablePath.trim()
     ? path.resolve(action.executablePath)

@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   windows-build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -30,11 +30,20 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path build-logs | Out-Null
           node --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python --version
-          where.exe cl
-          Get-ChildItem Env: | Where-Object Name -match 'ELECTRON|npm_config|PYTHON|GYP' | Sort-Object Name
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          if (-not (Test-Path $vswhere)) { throw 'Visual Studio locator is missing.' }
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'Visual Studio C++ x64 tools are missing.' }
+          Write-Host "MSVC installation: $vs"
+          # CMake discovers the Visual Studio generator without cl.exe on PATH.
+          exit 0
 
       - name: Install dependencies and compile native module
         shell: pwsh
@@ -68,12 +77,29 @@ jobs:
         env:
           ELECTRON_CACHE: ${{ runner.temp }}\electron-cache
 
-      - name: Upload packages and diagnostic logs
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Verify installer and portable ZIP exist
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem out/make/squirrel.windows -Recurse -File -Filter '*.exe' -ErrorAction SilentlyContinue)
+          $portable = @(Get-ChildItem out/make/zip/win32 -Recurse -File -Filter '*.zip' -ErrorAction SilentlyContinue)
+          if ($installers.Count -eq 0 -or $portable.Count -eq 0) {
+            throw 'Expected both a Windows installer and portable ZIP.'
+          }
+          $installers + $portable | Select-Object FullName, Length
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: orbit-fusion-windows-x64-${{ github.run_number }}
           path: |
-            out/make/**
-            build-logs/**
+            out/make/squirrel.windows/**/*.exe
+            out/make/zip/win32/**/*.zip
+          if-no-files-found: error
+
+      - name: Upload diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: orbit-fusion-build-logs-${{ github.run_number }}
+          path: build-logs/**
           if-no-files-found: warn

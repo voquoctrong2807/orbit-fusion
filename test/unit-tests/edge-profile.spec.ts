@@ -12,6 +12,8 @@ import {
   isValidProfileDirectory,
   launchEdgeProfile,
   previewEdgeCommand,
+  readEdgeProfiles,
+  validateEdgeProfile,
   validateEdgeURL,
 } from '../../src/main/edge-profile';
 import { EdgeProfileAction } from '../../src/common';
@@ -45,10 +47,8 @@ describe('Edge profile action helpers', () => {
 
   it('builds separate Chromium arguments for the profile, user data and URLs', () => {
     expect(buildEdgeArguments(action)).to.deep.equal([
-      '--profile-directory',
-      'Profile 1',
-      '--user-data-dir',
-      path.resolve('C:\\Edge Data'),
+      '--profile-directory=Profile 1',
+      `--user-data-dir=${path.resolve('C:\\Edge Data')}`,
       '--new-window',
       '--start-maximized',
       'https://example.com/',
@@ -98,11 +98,20 @@ describe('Edge profile action helpers', () => {
         })
       );
 
-      expect(discoverEdgeProfiles(userDataDirectory, executablePath)).to.deep.equal({
-        executablePath,
-        userDataDirectory,
-        profiles: [{ directory: 'Profile 1', name: 'Work', icon: 'avatar.png' }],
-      });
+      const profiles = [{ directory: 'Profile 1', name: 'Work', icon: 'avatar.png' }];
+      expect(readEdgeProfiles(userDataDirectory)).to.deep.equal(profiles);
+
+      if (process.platform === 'win32') {
+        expect(discoverEdgeProfiles(userDataDirectory, executablePath)).to.deep.equal({
+          executablePath,
+          userDataDirectory,
+          profiles,
+        });
+      } else {
+        expect(() => discoverEdgeProfiles(userDataDirectory, executablePath)).to.throw(
+          'available on Windows'
+        );
+      }
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
@@ -122,6 +131,10 @@ describe('Edge profile action helpers', () => {
     );
 
     try {
+      expect(() => validateEdgeProfile(userDataDirectory, 'Profile 1')).to.throw(
+        'profile "Profile 1" is missing'
+      );
+      expect(() => validateEdgeProfile(userDataDirectory, 'Default')).not.to.throw();
       await launchEdgeProfile({
         ...action,
         profileDirectory: 'Profile 1',
@@ -130,7 +143,11 @@ describe('Edge profile action helpers', () => {
       }).then(
         () => expect.fail('Expected a missing-profile error.'),
         (error: Error) =>
-          expect(error.message).to.contain('profile "Profile 1" is missing')
+          expect(error.message).to.contain(
+            process.platform === 'win32'
+              ? 'profile "Profile 1" is missing'
+              : 'require Windows'
+          )
       );
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
