@@ -3,6 +3,21 @@ SPDX-FileCopyrightText: Simon Schneegans <code@simonschneegans.de>
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
+# Orbit Fusion development fork
+
+Orbit Fusion is being developed as a Kando-based Windows productivity launcher. This repository preserves Kando's upstream history and license notices; its original README and project information follow below. The custom Edge Profile action is in progress, and this checkout does not yet have a verified Windows package.
+
+- [Development status](DEVELOPMENT_STATUS.md)
+- [Kando codebase audit](KANDO_CODEBASE_AUDIT.md)
+- [Edge Profile Launcher](EDGE_PROFILE_LAUNCHER.md)
+- [Project A source audit](PROJECT_A_AUDIT.md)
+- [Feature integration matrix](FEATURE_INTEGRATION_MATRIX.md)
+- [Provisional architecture decision](ARCHITECTURE_DECISION_RECORD.md)
+- [Windows build recovery report](BUILD_RECOVERY_REPORT.md)
+- [Liquid Glass design system](LIQUID_GLASS_DESIGN_SYSTEM.md)
+- [Configuration migration guide](CONFIG_MIGRATION_GUIDE.md)
+- [Orbit Fusion master plan](MASTER_PLAN_V2.md)
+
 <p align="center">
   <a href="https://www.youtube.com/watch?v=PhUnN2cx5sI"><img src="docs/img/video.jpg" /></a>
 </p>

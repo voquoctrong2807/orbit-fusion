@@ -40,6 +40,8 @@ import {
   VersionInfo,
   RootMenuItem,
   formatShortcutForDisplay,
+  EdgeProfileAction,
+  EDGE_PROFILE_ACTION_SCHEMA_V2,
 } from '../common';
 import {
   Settings,
@@ -58,6 +60,7 @@ import {
 import { UpdateChecker } from './utils/update-checker';
 import { AchievementTracker } from './achievements/achievement-tracker';
 import { supportsIsolatedProcesses } from './utils/shell';
+import { discoverEdgeProfiles, launchEdgeProfile } from './edge-profile';
 import { ExportedMenuV2 } from '../common/settings-schemata/exported-menu-v2';
 
 /**
@@ -775,6 +778,35 @@ export class KandoApp {
     ipcMain.handle('settings-window.get-installed-apps', () => {
       return this.backend.getInstalledApps();
     });
+
+    ipcMain.handle(
+      'settings-window.get-edge-profiles',
+      (_event, userDataDirectory: unknown, executablePath: unknown) => {
+        if (typeof userDataDirectory !== 'string' || typeof executablePath !== 'string') {
+          throw new Error('Invalid Edge profile directory.');
+        }
+        return discoverEdgeProfiles(userDataDirectory || undefined, executablePath);
+      }
+    );
+
+    ipcMain.handle(
+      'settings-window.test-edge-profile',
+      async (_event, action: unknown) => {
+        try {
+          const validatedAction = EDGE_PROFILE_ACTION_SCHEMA_V2.parse(
+            action
+          ) as EdgeProfileAction;
+          await launchEdgeProfile(validatedAction);
+          return { success: true, message: 'Microsoft Edge launch started.' };
+        } catch (error) {
+          return {
+            success: false,
+            message:
+              error instanceof Error ? error.message : 'Microsoft Edge launch failed.',
+          };
+        }
+      }
+    );
 
     // Allow the renderer to retrieve the current level progress.
     ipcMain.handle('settings-window.get-level-progress', () => {
@@ -1858,7 +1890,7 @@ export class KandoApp {
     }
 
     const translate = (item: MenuItem | RootMenuItem) => {
-      item.name = i18next.t(item.name as ParseKeys);
+      item.name = i18next.t(item.name as ParseKeys, { defaultValue: item.name });
       if (item.type === 'submenu' || item.type === 'root') {
         for (const child of item.children) {
           translate(child);

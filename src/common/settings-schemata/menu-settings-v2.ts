@@ -119,6 +119,17 @@ export const OPEN_URI_ACTION_SCHEMA_V2 = z.object({
   uri: z.string(),
 });
 
+/** Launches one or more URLs in a selected Microsoft Edge profile. */
+export const EDGE_PROFILE_ACTION_SCHEMA_V2 = z.object({
+  type: z.literal('edge-profile'),
+  profileDirectory: z.string(),
+  urls: z.array(z.string()),
+  newWindow: z.boolean().default(true),
+  maximized: z.boolean().default(false),
+  executablePath: z.string().default(''),
+  userDataDirectory: z.string().default(''),
+});
+
 /** This action will set the clipboard when triggered. */
 export const SET_CLIPBOARD_ACTION_SCHEMA_V2 = z.object({
   type: z.literal('set-clipboard'),
@@ -176,6 +187,7 @@ export const WORKFLOW_ACTION_SCHEMA_V2 = z.discriminatedUnion('type', [
   OPEN_MENU_ACTION_SCHEMA_V2,
   OPEN_SETTINGS_ACTION_SCHEMA_V2,
   OPEN_URI_ACTION_SCHEMA_V2,
+  EDGE_PROFILE_ACTION_SCHEMA_V2,
   SET_CLIPBOARD_ACTION_SCHEMA_V2,
   SEND_WEBSOCKET_MESSAGE_ACTION_SCHEMA_V2,
   SEND_TCP_MESSAGE_ACTION_SCHEMA_V2,
@@ -479,6 +491,7 @@ export type OpenFileActionV2 = z.infer<typeof OPEN_FILE_ACTION_SCHEMA_V2>;
 export type OpenMenuActionV2 = z.infer<typeof OPEN_MENU_ACTION_SCHEMA_V2>;
 export type OpenSettingsActionV2 = z.infer<typeof OPEN_SETTINGS_ACTION_SCHEMA_V2>;
 export type OpenURIActionV2 = z.infer<typeof OPEN_URI_ACTION_SCHEMA_V2>;
+export type EdgeProfileActionV2 = z.infer<typeof EDGE_PROFILE_ACTION_SCHEMA_V2>;
 export type SetClipboardActionV2 = z.infer<typeof SET_CLIPBOARD_ACTION_SCHEMA_V2>;
 export type SendWebSocketMessageActionV2 = z.infer<
   typeof SEND_WEBSOCKET_MESSAGE_ACTION_SCHEMA_V2

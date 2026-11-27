@@ -626,6 +626,25 @@
             "description": "Opens websites and more. The URI scheme determines which application will be used to open the link. For example, http:// will usually open your web browser, mailto: will open your email client.",
             "placeholder": "Insert any URI…"
         },
+        "edge-profile": {
+            "name": "Microsoft Edge Profile",
+            "description": "Opens websites in a selected Microsoft Edge profile.",
+            "profile": "Edge profile",
+            "profile-placeholder": "Refresh profiles to choose one…",
+            "refresh": "Refresh profiles",
+            "urls": "Website URLs",
+            "urls-info": "Enter one http:// or https:// website per line.",
+            "urls-placeholder": "https://example.com",
+            "new-window": "Open in a new window",
+            "maximized": "Start maximized",
+            "executable": "Microsoft Edge executable",
+            "user-data": "Custom user data directory",
+            "choose-executable": "Choose msedge.exe…",
+            "choose-user-data": "Choose folder…",
+            "test": "Test Launch",
+            "preview": "Command preview",
+            "missing-profile": "This profile is unavailable. Refresh and choose an existing profile."
+        },
         "simulate-hotkey": {
             "name": "Simulate Hotkey",
             "description": "Presses a key combination for you. Make sure to add a close-menu action before this if you want the shortcut to target the active application and not the menu!",

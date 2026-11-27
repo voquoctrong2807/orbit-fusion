@@ -22,6 +22,7 @@ export type {
   OpenMenuActionV2 as OpenMenuAction,
   OpenSettingsActionV2 as OpenSettingsAction,
   OpenURIActionV2 as OpenURIAction,
+  EdgeProfileActionV2 as EdgeProfileAction,
   SetClipboardActionV2 as SetClipboardAction,
   SendWebSocketMessageActionV2 as SendWebSocketMessageAction,
   SendTCPMessageActionV2 as SendTCPMessageAction,
@@ -47,6 +48,7 @@ export {
   MENU_ITEM_SCHEMA_V2 as MENU_ITEM_SCHEMA,
   MENU_SCHEMA_V2 as MENU_SCHEMA,
   ROOT_MENU_ITEM_SCHEMA_V2 as ROOT_MENU_ITEM_SCHEMA,
+  EDGE_PROFILE_ACTION_SCHEMA_V2,
 } from './menu-settings-v2';
 
 export type { ExportedMenuV2 as ExportedMenu } from './exported-menu-v2';

@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: OpenAI
+# SPDX-License-Identifier: MIT
+
+name: Windows x64 build
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Record toolchain
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build-logs | Out-Null
+          node --version
+          npm --version
+          cmake --version
+          python --version
+          where.exe cl
+          Get-ChildItem Env: | Where-Object Name -match 'ELECTRON|npm_config|PYTHON|GYP' | Sort-Object Name
+
+      - name: Install dependencies and compile native module
+        shell: pwsh
+        run: |
+          npm ci 2>&1 | Tee-Object -FilePath build-logs/npm-ci.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        env:
+          ELECTRON_CACHE: ${{ runner.temp }}\electron-cache
+          npm_config_arch: x64
+
+      - name: TypeScript
+        run: npm run tscheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier
+        run: npm run prettier
+
+      - name: Edge profile tests
+        run: npx mocha --require ts-node/register/transpile-only test/unit-tests/edge-profile.spec.ts
+
+      - name: Full unit suite
+        run: npm test
+
+      - name: Build Windows x64 packages
+        shell: pwsh
+        run: |
+          npm run make -- --arch=x64 2>&1 | Tee-Object -FilePath build-logs/make.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        env:
+          ELECTRON_CACHE: ${{ runner.temp }}\electron-cache
+
+      - name: Upload packages and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-fusion-windows-x64-${{ github.run_number }}
+          path: |
+            out/make/**
+            build-logs/**
+          if-no-files-found: warn

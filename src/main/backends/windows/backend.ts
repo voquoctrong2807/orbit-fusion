@@ -60,6 +60,7 @@ export class WindowsBackend extends Backend {
       supportsListingWindows: true,
       supportsFocusingWindows: true,
       supportsShortcuts: true,
+      supportsEdgeProfiles: true,
       shouldUseTransparentSettingsWindow: transparencySupported,
     };
   }

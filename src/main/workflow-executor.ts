@@ -28,6 +28,7 @@ import { execute as sendWebSocketMessage } from './actions/send-websocket-messag
 import { execute as sendTCPMessage } from './actions/send-tcp-message';
 import { execute as simulateHotkey } from './actions/simulate-hotkey';
 import { execute as delay } from './actions/delay';
+import { execute as edgeProfile } from './actions/edge-profile';
 
 type WorkflowActionExecutor<T extends WorkflowActionType> = (
   action: DeepReadonly<Extract<WorkflowAction, { type: T }>>,
@@ -49,6 +50,7 @@ const ACTION_EXECUTORS = new Map<
   ['open-menu', openMenu],
   ['open-settings', openSettings],
   ['open-uri', openURI],
+  ['edge-profile', edgeProfile],
   ['set-clipboard', setClipboard],
   ['send-websocket-message', sendWebSocketMessage],
   ['send-tcp-message', sendTCPMessage],

@@ -240,6 +240,25 @@ export default interface Resources {
               "name": "Open URI",
               "placeholder": "Insert any URI…"
           },
+          "edge-profile": {
+              "name": "Microsoft Edge Profile",
+              "description": "Opens websites in a selected Microsoft Edge profile.",
+              "profile": "Edge profile",
+              "profile-placeholder": "Refresh profiles to choose one…",
+              "refresh": "Refresh profiles",
+              "urls": "Website URLs",
+              "urls-info": "Enter one http:// or https:// website per line.",
+              "urls-placeholder": "https://example.com",
+              "new-window": "Open in a new window",
+              "maximized": "Start maximized",
+              "executable": "Microsoft Edge executable",
+              "user-data": "Custom user data directory",
+              "choose-executable": "Choose msedge.exe…",
+              "choose-user-data": "Choose folder…",
+              "test": "Test Launch",
+              "preview": "Command preview",
+              "missing-profile": "This profile is unavailable. Refresh and choose an existing profile."
+          },
           "send-tcp-message": {
               "append-newline-info": "If enabled, a line break (CRLF) is sent after the message. Many line-based protocols like Telnet expect this.",
               "append-newline-label": "Append line break",

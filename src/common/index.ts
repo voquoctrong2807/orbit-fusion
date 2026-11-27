@@ -93,6 +93,9 @@ export type BackendInfo = {
    */
   readonly supportsShortcuts: boolean;
 
+  /** Whether this backend can discover and launch Microsoft Edge profiles. */
+  readonly supportsEdgeProfiles?: boolean;
+
   /**
    * This hint is shown in the settings next to the shortcut-id input field if
    * supportsShortcuts is false. It should very briefly explain how to change the
@@ -111,6 +114,20 @@ export type BackendInfo = {
 
   /** This determines whether the settings window should use transparency per default. */
   readonly shouldUseTransparentSettingsWindow: boolean;
+};
+
+/** Minimal Edge profile metadata used by the Settings action editor. */
+export type EdgeProfile = {
+  readonly directory: string;
+  readonly name: string;
+  readonly icon?: string;
+};
+
+/** Result from a Settings request to discover Edge profiles. */
+export type EdgeProfileDiscovery = {
+  readonly executablePath: string;
+  readonly userDataDirectory: string;
+  readonly profiles: EdgeProfile[];
 };
 
 /** This type describes some information about the current version of Kando. */

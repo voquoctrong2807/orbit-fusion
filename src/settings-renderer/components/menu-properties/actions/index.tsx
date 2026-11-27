@@ -17,6 +17,7 @@ import { FocusWindowActionConfig } from './FocusWindowActionConfig';
 import { OpenFileActionConfig } from './OpenFileActionConfig';
 import { OpenMenuActionConfig } from './OpenMenuActionConfig';
 import { OpenURIActionConfig } from './OpenURIActionConfig';
+import { EdgeProfileActionConfig } from './EdgeProfileActionConfig';
 import { SetClipboardActionConfig } from './SetClipboardActionConfig';
 import { SendWebSocketMessageActionConfig } from './SendWebSocketMessageActionConfig';
 import { SendTCPMessageActionConfig } from './SendTCPMessageActionConfig';
@@ -80,6 +81,10 @@ export function getConfigComponent(
 
   if (action.type === 'open-uri') {
     return <OpenURIActionConfig action={action} onUpdateAction={onUpdateAction} />;
+  }
+
+  if (action.type === 'edge-profile') {
+    return <EdgeProfileActionConfig action={action} onUpdateAction={onUpdateAction} />;
   }
 
   if (action.type === 'set-clipboard') {

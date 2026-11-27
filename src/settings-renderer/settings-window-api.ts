@@ -21,6 +21,8 @@ import {
   AppDescription,
   LevelProgress,
   SettingsWindowSidebarWidths,
+  EdgeProfileAction,
+  EdgeProfileDiscovery,
 } from '../common';
 import { IPCMenuManager } from './utils/ipc-menu-manager';
 
@@ -103,6 +105,25 @@ export const SETTINGS_WINDOW_API = {
   /** This will return all installed applications. */
   getInstalledApps: (): Promise<Array<AppDescription>> => {
     return ipcRenderer.invoke('settings-window.get-installed-apps');
+  },
+
+  /** Discover Edge profiles without exposing browser data to the renderer. */
+  getEdgeProfiles: (
+    userDataDirectory = '',
+    executablePath = ''
+  ): Promise<EdgeProfileDiscovery> => {
+    return ipcRenderer.invoke(
+      'settings-window.get-edge-profiles',
+      userDataDirectory,
+      executablePath
+    );
+  },
+
+  /** Test an Edge action using the same validated launcher as menu execution. */
+  testEdgeProfile: (
+    action: EdgeProfileAction
+  ): Promise<{ success: boolean; message: string }> => {
+    return ipcRenderer.invoke('settings-window.test-edge-profile', action);
   },
 
   /** This will return the current level and achievements progress. */
